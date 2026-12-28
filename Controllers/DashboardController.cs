@@ -48,9 +48,33 @@ namespace my_web_app.Controllers
 
         }
 
-        public IActionResult UpdateProductForm()
+
+        public async Task<IActionResult> UpdateProductForm(ProductDto dto)
         {
-            return View();
+            if (dto == null)
+            {
+                ViewBag.ErrorMessage = "Please Fill all the Details";
+                return View("UpdateProductForm");
+            }
+
+            var data = context.Products.FirstOrDefault(x => x.ProductId == dto.ProductId);
+
+            if (data == null)
+            {
+                ViewBag.ErrorMessage = "Product not found";
+                return View("UpdateProductForm");
+            }
+
+            data.ProductPrice = dto.ProductPrice;
+            data.ProductName = dto.ProductName;
+            data.ProductVariation = dto.ProductVariation;
+            data.ProductDescription = dto.ProductDescription;
+            context.Products.Update(data);
+            await context.SaveChangesAsync();
+
+            return RedirectToAction("Index");
         }
+
+
     }
 }

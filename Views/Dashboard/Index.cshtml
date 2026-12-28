@@ -43,7 +43,7 @@
                     <td>@product.ProductPrice</td>
                     <td>@product.ProductVariation</td>
                     <td>
-                        <button asp-action="UpdateProductFrom" asp-route-id="@product.ProductId" class="btn btn-warning btn-sm">Update</button>
+                                <a asp-action="UpdateProductForm" asp-route-id="@product.ProductId" class="btn btn-warning btn-sm">Update</a>
                         <a asp-action="DeleteProduct" asp-route-productid="@product.ProductId"  class="btn btn-danger btn-sm">Delete</a>
                     </td>
                 </tr>
