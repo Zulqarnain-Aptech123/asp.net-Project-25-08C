@@ -10,7 +10,7 @@
                 </div>
                 <div class="card-body">
                     <div>@ViewBag.ErrorMessage</div>
-                    <form asp-action="UpdateProductForm">
+                    <form asp-action="UpdateProduct">
                         
 
                         <div class="mb-3">
@@ -36,7 +36,7 @@
                             <input asp-for="ProductVariation" name="ProductVariation" class="form-control" required placeholder="Enter product variation" />
                             <span asp-validation-for="ProductVariation" class="text-danger"></span>
                         </div>
-                        <input type="hidden" name="ProductId" value="" asp-for="ProductId" />
+                        <input type="text" name="ProductId" value="@Model.ProductId" asp-for="ProductId" />
                         <div class="d-flex justify-content-end gap-2">
                             <a asp-controller="Dashboard" asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
                             <input type="submit" class="btn btn-primary" value="Update Product" />

@@ -9,11 +9,12 @@
     <!-- Heading and Add Button -->
     <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <a class="btn btn-primary"  asp-action="ProductForm" >+ Add Product</a>
 
 
         <h2>Product Details</h2>
 
+
+        <a class="btn btn-primary"  asp-action="ProductForm" >+ Add Product</a>
     </div>
 
     <!-- Product Table -->
@@ -43,7 +44,7 @@
                     <td>@product.ProductPrice</td>
                     <td>@product.ProductVariation</td>
                     <td>
-                                <a asp-action="UpdateProductForm" asp-route-id="@product.ProductId" class="btn btn-warning btn-sm">Update</a>
+                        <a asp-action="UpdateProductForm" asp-route-id="@product.ProductId" class="btn btn-warning btn-sm">Update</a>
                         <a asp-action="DeleteProduct" asp-route-productid="@product.ProductId"  class="btn btn-danger btn-sm">Delete</a>
                     </td>
                 </tr>

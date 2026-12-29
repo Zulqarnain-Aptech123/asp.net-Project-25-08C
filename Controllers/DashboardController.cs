@@ -12,15 +12,14 @@ namespace my_web_app.Controllers
             var list = context.Products.Select(x => new ProductDto
             {
                 ProductId = x.ProductId,
-                ProductName= x.ProductName,
+                ProductName = x.ProductName,
                 ProductDescription = x.ProductDescription,
                 ProductPrice = x.ProductPrice,
                 ProductVariation = x.ProductVariation
-            } ).ToList();
+            }).ToList();
             return View(list);
         }
         public IActionResult ProductForm() => View();
-
         public async Task<IActionResult> CreateProduct(ProductDto dto)
         {
             if (dto == null)
@@ -39,7 +38,7 @@ namespace my_web_app.Controllers
             return RedirectToAction("Index");
         }
 
-        public async Task<IActionResult> DeleteProduct( int productid)
+        public async Task<IActionResult> DeleteProduct(int productid)
         {
             var product = await context.Products.FirstOrDefaultAsync(x => x.ProductId == productid);
             context.Products.Remove(product);
@@ -47,34 +46,52 @@ namespace my_web_app.Controllers
             return RedirectToAction("Index");
 
         }
+        public async Task<IActionResult> UpdateProductForm(int id)
+        {
+            var data = await context.Products.FirstOrDefaultAsync(x => x.ProductId == id);
+
+            return View(new ProductDto
+            {
+                ProductId = data.ProductId,
+                ProductName = data.ProductName,
+                ProductDescription = data.ProductDescription,
+                ProductPrice = data.ProductPrice,
+                ProductVariation = data.ProductVariation
+            });
+        }
 
 
-        public async Task<IActionResult> UpdateProductForm(ProductDto dto)
+        //public async Task<IActionResult> UpdateProduct(ProductDto dto)
+        //{
+        //    var product = await context.Products.FirstOrDefaultAsync(x => x.ProductId == dto.ProductId);
+        //    product.ProductName = dto.ProductName;
+        //    product.ProductDescription = dto.ProductDescription;
+        //    product.ProductPrice = dto.ProductPrice;
+        //    product.ProductVariation = dto.ProductVariation;
+        //    await context.SaveChangesAsync();
+        //    return RedirectToAction("Index");
+        //}
+        public async Task<IActionResult> UpdateProduct(ProductDto dto)
         {
             if (dto == null)
             {
-                ViewBag.ErrorMessage = "Please Fill all the Details";
+                ViewBag.ErrorMessage = "Please Fill All The Detials";
                 return View("UpdateProductForm");
             }
 
             var data = context.Products.FirstOrDefault(x => x.ProductId == dto.ProductId);
 
-            if (data == null)
-            {
-                ViewBag.ErrorMessage = "Product not found";
-                return View("UpdateProductForm");
-            }
-
             data.ProductPrice = dto.ProductPrice;
             data.ProductName = dto.ProductName;
-            data.ProductVariation = dto.ProductVariation;
             data.ProductDescription = dto.ProductDescription;
+            data.ProductPrice = dto.ProductPrice;
+            data.ProductVariation = dto.ProductVariation;
+
             context.Products.Update(data);
             await context.SaveChangesAsync();
 
             return RedirectToAction("Index");
         }
-
 
     }
 }
